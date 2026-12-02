@@ -22,7 +22,7 @@ export function ToastStack() {
             ) : toast.tone === 'error' ? (
               <AlertCircle className="h-4 w-4 shrink-0 text-red-500" />
             ) : (
-              <Info className="h-4 w-4 shrink-0 text-[var(--accent)]" />
+              <Info className="h-4 w-4 shrink-0 text-[var(--accent-text)]" />
             )}
             <span className="truncate">{toast.message}</span>
           </div>

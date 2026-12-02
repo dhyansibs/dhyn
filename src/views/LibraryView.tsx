@@ -18,12 +18,12 @@ import {
 import type { OrbitItemType } from '../types/orbit';
 
 const CATEGORY_COLORS = [
-  '#6884F5',
-  '#3B9B8E',
+  '#1A8A7E',
+  '#2E7D9B',
   '#C78A3B',
-  '#8E74D6',
-  '#C46C8E',
-  '#7A8291',
+  '#528C66',
+  '#C46C7E',
+  '#718088',
 ];
 
 export function LibraryView() {
@@ -276,7 +276,7 @@ export function LibraryView() {
               type="button"
               onClick={handleSemanticSearch}
               disabled={aiSearching}
-              className="flex items-center justify-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-2 text-xs font-medium text-[var(--accent)] hover:border-[var(--accent)] transition-colors whitespace-nowrap disabled:opacity-50"
+              className="flex items-center justify-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-2 text-xs font-medium text-[var(--accent-text)] hover:border-[var(--accent)] transition-colors whitespace-nowrap disabled:opacity-50"
             >
               <Sparkles className="h-3.5 w-3.5" />
               <span>{aiSearching ? 'Searching...' : 'AI Natural-Language Search'}</span>
@@ -377,7 +377,7 @@ export function LibraryView() {
             onClick={() => setShowArchived((prev) => !prev)}
             className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs transition-colors whitespace-nowrap ${
               showArchived
-                ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] font-medium'
+                ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-text)] font-medium'
                 : 'border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
@@ -578,7 +578,7 @@ export function LibraryView() {
                     key={tag}
                     type="button"
                     onClick={() => setQuery(tag)}
-                    className="text-xs text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+                    className="text-xs text-[var(--text-secondary)] hover:text-[var(--accent-text)] transition-colors"
                   >
                     #{tag}{' '}
                     <span className="font-mono text-[10px] text-[var(--text-muted)]">
@@ -596,7 +596,7 @@ export function LibraryView() {
           {aiMatches !== null && (
             <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[var(--accent)]">
+                <span className="text-xs font-medium text-[var(--accent-text)]">
                   AI Natural-Language Search Results
                 </span>
                 <button

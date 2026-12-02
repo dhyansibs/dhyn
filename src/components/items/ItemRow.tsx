@@ -111,7 +111,7 @@ export function ItemRow({ item, showTriageAction = false, extraMeta }: ItemRowPr
               {extraMeta && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="text-[var(--accent)]">{extraMeta}</span>
+                  <span className="text-[var(--accent-text)]">{extraMeta}</span>
                 </>
               )}
             </div>

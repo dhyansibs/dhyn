@@ -93,7 +93,7 @@ export function OverviewView() {
             onClick={() => setQuickCaptureMode('note')}
             className="flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors whitespace-nowrap"
           >
-            <StickyNote className="h-3.5 w-3.5 text-[var(--accent)]" />
+            <StickyNote className="h-3.5 w-3.5 text-[var(--accent-text)]" />
             <span>New Note</span>
           </button>
           <button
@@ -101,7 +101,7 @@ export function OverviewView() {
             onClick={() => setQuickCaptureMode('url')}
             className="flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors whitespace-nowrap"
           >
-            <Link2 className="h-3.5 w-3.5 text-[var(--accent)]" />
+            <Link2 className="h-3.5 w-3.5 text-[var(--accent-text)]" />
             <span>Save URL</span>
           </button>
           <button
@@ -271,7 +271,7 @@ export function OverviewView() {
                   <button
                     type="button"
                     onClick={() => setActiveSection('tasks')}
-                    className="mt-3 text-xs font-medium text-[var(--accent)] hover:underline"
+                    className="mt-3 text-xs font-medium text-[var(--accent-text)] hover:underline"
                   >
                     Add a task
                   </button>

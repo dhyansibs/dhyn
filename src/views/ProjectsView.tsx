@@ -22,12 +22,12 @@ import { summarizeProjectWithAi } from '../services/aiClient';
 import { formatFullDate, parseTagInput } from '../utils/format';
 
 const PROJECT_COLORS = [
-  '#6884F5',
-  '#3B9B8E',
+  '#1A8A7E',
+  '#2E7D9B',
   '#C78A3B',
-  '#8E74D6',
-  '#C46C8E',
-  '#5A9BD5',
+  '#528C66',
+  '#C46C7E',
+  '#718088',
 ];
 
 export function ProjectsView() {
@@ -340,7 +340,7 @@ export function ProjectsView() {
                   disabled={summarizingAi}
                   className="flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] whitespace-nowrap disabled:opacity-50"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" />
+                  <Sparkles className="h-3.5 w-3.5 text-[var(--accent-text)]" />
                   <span>{summarizingAi ? 'Summarizing...' : 'AI Brief'}</span>
                 </button>
               )}
@@ -367,7 +367,7 @@ export function ProjectsView() {
         {/* Optional AI Brief */}
         {activeProject.aiBrief && (
           <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 space-y-1.5">
-            <div className="flex items-center justify-between text-[11px] text-[var(--accent)] font-medium">
+            <div className="flex items-center justify-between text-[11px] text-[var(--accent-text)] font-medium">
               <span>AI-generated project brief</span>
               {activeProject.aiBriefGeneratedAt && (
                 <span className="font-mono text-[var(--text-muted)]">
@@ -393,7 +393,7 @@ export function ProjectsView() {
                 onClick={() => setLinkPickerOpen((prev) => !prev)}
                 className="flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)]"
               >
-                <Link2 className="h-3.5 w-3.5 text-[var(--accent)]" />
+                <Link2 className="h-3.5 w-3.5 text-[var(--accent-text)]" />
                 <span>Link Library Item</span>
               </button>
             </div>
@@ -434,7 +434,7 @@ export function ProjectsView() {
                         <button
                           type="button"
                           onClick={() => linkItemToProject(it.id, activeProject.id)}
-                          className="shrink-0 text-[var(--accent)] font-medium hover:underline"
+                          className="shrink-0 text-[var(--accent-text)] font-medium hover:underline"
                         >
                           Link
                         </button>

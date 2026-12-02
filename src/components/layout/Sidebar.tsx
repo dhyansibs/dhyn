@@ -152,7 +152,7 @@ export function Sidebar() {
                 <span className="flex items-center gap-2.5 truncate">
                   <Icon
                     className={`h-4 w-4 shrink-0 ${
-                      active ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'
+                      active ? 'text-[var(--accent-text)]' : 'text-[var(--text-muted)]'
                     }`}
                   />
                   <span className="truncate whitespace-nowrap">{item.label}</span>
@@ -182,7 +182,7 @@ export function Sidebar() {
           <Settings
             className={`h-4 w-4 shrink-0 ${
               activeSection === 'settings'
-                ? 'text-[var(--accent)]'
+                ? 'text-[var(--accent-text)]'
                 : 'text-[var(--text-muted)]'
             }`}
           />

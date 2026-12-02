@@ -124,7 +124,7 @@ export function CommandPalette() {
             group: 'Results',
             title: project.name,
             subtitle: `Project · ${project.description || 'Open project'}`,
-            icon: <ProjectIcon name={project.icon} className="h-4 w-4 text-[var(--accent)]" />,
+            icon: <ProjectIcon name={project.icon} className="h-4 w-4 text-[var(--accent-text)]" />,
             onSelect: () => {
               setCommandPaletteOpen(false);
               openProject(project.id);
@@ -158,7 +158,7 @@ export function CommandPalette() {
         group: 'Actions',
         title: 'New Quick Note',
         subtitle: 'Create a note in Inbox',
-        icon: <StickyNote className="h-4 w-4 text-[var(--accent)]" />,
+        icon: <StickyNote className="h-4 w-4 text-[var(--accent-text)]" />,
         onSelect: () => {
           setCommandPaletteOpen(false);
           setQuickCaptureMode('note');
@@ -169,7 +169,7 @@ export function CommandPalette() {
         group: 'Actions',
         title: 'Save Website URL',
         subtitle: 'Save link with metadata',
-        icon: <Link2 className="h-4 w-4 text-[var(--accent)]" />,
+        icon: <Link2 className="h-4 w-4 text-[var(--accent-text)]" />,
         onSelect: () => {
           setCommandPaletteOpen(false);
           setQuickCaptureMode('url');
@@ -180,7 +180,7 @@ export function CommandPalette() {
         group: 'Actions',
         title: 'Import Files',
         subtitle: 'Upload documents, PDFs, or images',
-        icon: <FileUp className="h-4 w-4 text-[var(--accent)]" />,
+        icon: <FileUp className="h-4 w-4 text-[var(--accent-text)]" />,
         onSelect: () => {
           setCommandPaletteOpen(false);
           setQuickCaptureMode('upload');
@@ -417,7 +417,7 @@ export function CommandPalette() {
               type="button"
               onClick={handleAiSearch}
               disabled={aiSearching}
-              className="flex items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--accent)] hover:border-[var(--accent)] transition-colors whitespace-nowrap disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--accent-text)] hover:border-[var(--accent)] transition-colors whitespace-nowrap disabled:opacity-50"
             >
               <Sparkles className="h-3 w-3" />
               <span>{aiSearching ? 'Searching...' : 'AI Natural-Language Search'}</span>
@@ -430,7 +430,7 @@ export function CommandPalette() {
           {aiMatches !== null && (
             <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5">
               <div className="flex items-center justify-between px-1 pb-1.5">
-                <span className="text-[11px] font-medium text-[var(--accent)]">
+                <span className="text-[11px] font-medium text-[var(--accent-text)]">
                   AI-suggested matches
                 </span>
                 <span className="text-[11px] text-[var(--text-muted)]">

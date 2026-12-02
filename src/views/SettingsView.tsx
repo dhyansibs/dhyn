@@ -14,12 +14,12 @@ import { useOrbit } from '../context/OrbitContext';
 import type { ThemeMode } from '../types/orbit';
 
 const COLOR_SWATCHES = [
-  '#6884F5',
-  '#3B9B8E',
+  '#1A8A7E',
+  '#2E7D9B',
   '#C78A3B',
-  '#8E74D6',
-  '#C46C8E',
-  '#7A8291',
+  '#528C66',
+  '#C46C7E',
+  '#718088',
 ];
 
 export function SettingsView() {

@@ -555,7 +555,7 @@ export function OrbitProvider({ children }: { children: React.ReactNode }) {
         name: input.name.trim() || 'Untitled Project',
         description: input.description.trim(),
         icon: input.icon || 'FolderKanban',
-        color: input.color || '#6884F5',
+        color: input.color || '#1A8A7E',
         tags: input.tags ?? [],
         createdAt: now,
         updatedAt: now,
@@ -728,7 +728,7 @@ export function OrbitProvider({ children }: { children: React.ReactNode }) {
       const category: OrbitCategory = {
         id: createId('cat'),
         name: name.trim(),
-        color: color || '#6884F5',
+        color: color || '#1A8A7E',
         isDefault: false,
         createdAt: new Date().toISOString(),
       };

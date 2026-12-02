@@ -270,7 +270,7 @@ export function ItemDetailPanel() {
           {/* Top Action Bar */}
           <div className="flex items-center justify-between gap-3 border-b border-[var(--border-hairline)] px-5 py-3.5">
             <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)] min-w-0">
-              <ItemTypeIcon type={item.type} className="h-4 w-4 shrink-0 text-[var(--accent)]" />
+              <ItemTypeIcon type={item.type} className="h-4 w-4 shrink-0 text-[var(--accent-text)]" />
               <span>{itemTypeLabel(item.type)}</span>
               {item.fileSize !== undefined && (
                 <>
@@ -283,7 +283,7 @@ export function ItemDetailPanel() {
               {item.inInbox && !item.isArchived && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="text-[var(--accent)] font-medium">In Inbox</span>
+                  <span className="text-[var(--accent-text)] font-medium">In Inbox</span>
                 </>
               )}
               {item.isArchived && (
@@ -668,7 +668,7 @@ export function ItemDetailPanel() {
                     onClick={handleAnalyzeWithAi}
                     className="flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed"
                   >
-                    <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" />
+                    <Sparkles className="h-3.5 w-3.5 text-[var(--accent-text)]" />
                     <span>{analyzingAi ? 'Analyzing...' : 'Analyze Item'}</span>
                   </button>
                 </div>
@@ -682,13 +682,13 @@ export function ItemDetailPanel() {
                 {item.aiSuggestion && (
                   <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-medium text-[var(--accent)]">
+                      <span className="text-[11px] font-medium text-[var(--accent-text)]">
                         AI-generated suggestion
                       </span>
                       <button
                         type="button"
                         onClick={() => applyAiSuggestions('all')}
-                        className="text-xs font-medium text-[var(--accent)] hover:underline"
+                        className="text-xs font-medium text-[var(--accent-text)] hover:underline"
                       >
                         Apply all suggestions
                       </button>
@@ -718,7 +718,7 @@ export function ItemDetailPanel() {
                         <button
                           type="button"
                           onClick={() => applyAiSuggestions('description')}
-                          className="shrink-0 text-[11px] font-medium text-[var(--accent)] hover:underline"
+                          className="shrink-0 text-[11px] font-medium text-[var(--accent-text)] hover:underline"
                         >
                           Use
                         </button>
@@ -733,7 +733,7 @@ export function ItemDetailPanel() {
                           className="text-left text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                         >
                           Category: <span className="font-medium text-[var(--text-primary)]">{item.aiSuggestion.suggestedCategory}</span>{' '}
-                          <span className="text-[var(--accent)]">(Apply)</span>
+                          <span className="text-[var(--accent-text)]">(Apply)</span>
                         </button>
                       )}
                       {item.aiSuggestion.suggestedTags.length > 0 && (
@@ -743,7 +743,7 @@ export function ItemDetailPanel() {
                           className="text-left text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                         >
                           Tags: <span className="font-medium text-[var(--text-primary)]">{item.aiSuggestion.suggestedTags.join(', ')}</span>{' '}
-                          <span className="text-[var(--accent)]">(Apply)</span>
+                          <span className="text-[var(--accent-text)]">(Apply)</span>
                         </button>
                       )}
                     </div>

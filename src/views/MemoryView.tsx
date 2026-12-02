@@ -184,7 +184,7 @@ export function MemoryView() {
           <div className="lg:col-span-7 space-y-6">
             <section>
               <div className="flex items-center gap-2 mb-3">
-                <Clock className="h-4 w-4 text-[var(--accent)]" />
+                <Clock className="h-4 w-4 text-[var(--accent-text)]" />
                 <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                   Recently Saved &amp; Why
                 </h2>
@@ -202,7 +202,7 @@ export function MemoryView() {
 
             <section>
               <div className="flex items-center gap-2 mb-3">
-                <GitFork className="h-4 w-4 text-[var(--accent)]" />
+                <GitFork className="h-4 w-4 text-[var(--accent-text)]" />
                 <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                   Related Content Suggestions
                 </h2>
@@ -223,7 +223,7 @@ export function MemoryView() {
                           <button
                             type="button"
                             onClick={() => openItemDetail(pair.source.id)}
-                            className="font-medium text-[var(--text-primary)] hover:text-[var(--accent)] underline-offset-2 hover:underline text-left"
+                            className="font-medium text-[var(--text-primary)] hover:text-[var(--accent-text)] underline-offset-2 hover:underline text-left"
                           >
                             {pair.source.title}
                           </button>
@@ -231,7 +231,7 @@ export function MemoryView() {
                           <button
                             type="button"
                             onClick={() => openItemDetail(pair.related.id)}
-                            className="font-medium text-[var(--text-primary)] hover:text-[var(--accent)] underline-offset-2 hover:underline text-left"
+                            className="font-medium text-[var(--text-primary)] hover:text-[var(--accent-text)] underline-offset-2 hover:underline text-left"
                           >
                             {pair.related.title}
                           </button>
@@ -348,7 +348,7 @@ export function MemoryView() {
                     <button
                       type="button"
                       onClick={() => openItemDetail(pair.source.id)}
-                      className="font-medium text-[var(--text-primary)] hover:text-[var(--accent)]"
+                      className="font-medium text-[var(--text-primary)] hover:text-[var(--accent-text)]"
                     >
                       {pair.source.title}
                     </button>
@@ -356,7 +356,7 @@ export function MemoryView() {
                     <button
                       type="button"
                       onClick={() => openItemDetail(pair.related.id)}
-                      className="font-medium text-[var(--text-primary)] hover:text-[var(--accent)]"
+                      className="font-medium text-[var(--text-primary)] hover:text-[var(--accent-text)]"
                     >
                       {pair.related.title}
                     </button>

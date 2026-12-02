@@ -255,12 +255,12 @@ export function TasksView() {
                     }
                     title="Cycle status: To Do → In Progress → Done"
                     aria-label={`Cycle status for ${task.title}`}
-                    className="mt-0.5 text-[var(--text-muted)] hover:text-[var(--accent)]"
+                    className="mt-0.5 text-[var(--text-muted)] hover:text-[var(--accent-text)]"
                   >
                     {task.status === 'done' ? (
                       <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                     ) : task.status === 'in_progress' ? (
-                      <Clock className="h-4 w-4 text-[var(--accent)]" />
+                      <Clock className="h-4 w-4 text-[var(--accent-text)]" />
                     ) : (
                       <Circle className="h-4 w-4" />
                     )}

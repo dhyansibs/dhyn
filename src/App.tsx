@@ -121,7 +121,7 @@ function OrbitShell() {
       {globalDragActive && (
         <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[2px] p-6">
           <div className="rounded-2xl border-2 border-dashed border-[var(--accent)] bg-[var(--bg-surface)] px-10 py-8 text-center shadow-2xl">
-            <Upload className="mx-auto h-8 w-8 text-[var(--accent)] mb-2" />
+            <Upload className="mx-auto h-8 w-8 text-[var(--accent-text)] mb-2" />
             <p className="text-sm font-semibold text-[var(--text-primary)]">
               Drop files to import into Universal Inbox
             </p>

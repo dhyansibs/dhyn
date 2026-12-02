@@ -89,7 +89,7 @@ export function InboxView() {
             onClick={() => setQuickCaptureMode('note')}
             className="flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] whitespace-nowrap"
           >
-            <StickyNote className="h-3.5 w-3.5 text-[var(--accent)]" />
+            <StickyNote className="h-3.5 w-3.5 text-[var(--accent-text)]" />
             <span>Quick Note</span>
           </button>
           <button
@@ -97,7 +97,7 @@ export function InboxView() {
             onClick={() => setQuickCaptureMode('url')}
             className="flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] whitespace-nowrap"
           >
-            <Link2 className="h-3.5 w-3.5 text-[var(--accent)]" />
+            <Link2 className="h-3.5 w-3.5 text-[var(--accent-text)]" />
             <span>Save URL</span>
           </button>
           <button
