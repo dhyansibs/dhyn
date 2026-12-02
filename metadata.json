@@ -1,0 +1,8 @@
+{
+  "name": "ORBIT",
+  "description": "A calm, local-first personal digital command centre for notes, links, files, projects, tasks, and digital memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
