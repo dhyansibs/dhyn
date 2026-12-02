@@ -13,7 +13,10 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useOrbit } from '../../context/OrbitContext';
-import { analyzeItemWithAi } from '../../services/aiClient';
+import {
+  analyzeItemWithAi,
+  uploadPrivateAttachmentForAnalysis,
+} from '../../services/aiClient';
 import {
   blobToBase64,
   formatBytes,
@@ -34,6 +37,7 @@ export function ItemDetailPanel() {
     projects,
     settings,
     aiAvailable,
+    aiCapabilities,
     updateItem,
     toggleFavoriteItem,
     toggleArchiveItem,
@@ -163,25 +167,43 @@ export function ItemDetailPanel() {
     setAnalyzingAi(true);
     try {
       let inlineAttachment: { mimeType: string; dataBase64: string } | undefined;
+      let attachmentRef: { pathname: string } | undefined;
+
       if (item.hasBlob && (item.type === 'image' || item.type === 'pdf')) {
         const blob = await getItemBlob(item.id);
-        if (blob && blob.size <= 4 * 1024 * 1024) {
+        if (blob) {
           const mime = blob.type || item.mimeType || '';
-          if (
+          const supportedMime =
             mime === 'application/pdf' ||
             mime === 'image/png' ||
             mime === 'image/jpeg' ||
             mime === 'image/webp' ||
-            mime === 'image/gif'
-          ) {
-            const dataBase64 = await blobToBase64(blob);
-            inlineAttachment = { mimeType: mime, dataBase64 };
+            mime === 'image/gif';
+
+          if (supportedMime) {
+            if (aiCapabilities.blobUploadAvailable) {
+              if (blob.size <= aiCapabilities.maxDirectUploadBytes) {
+                attachmentRef = await uploadPrivateAttachmentForAnalysis(
+                  blob,
+                  mime,
+                  item.fileName || item.title
+                );
+              } else {
+                notify(
+                  'File exceeds the 10 MB AI attachment limit; analyzing metadata and notes instead.',
+                  'neutral'
+                );
+              }
+            } else if (blob.size <= aiCapabilities.maxInlineBytes) {
+              const dataBase64 = await blobToBase64(blob);
+              inlineAttachment = { mimeType: mime, dataBase64 };
+            } else {
+              notify(
+                'File exceeds the 2 MB inline AI attachment limit; analyzing metadata and notes instead.',
+                'neutral'
+              );
+            }
           }
-        } else if (blob && blob.size > 4 * 1024 * 1024) {
-          notify(
-            'File exceeds 4 MB AI attachment limit; analyzing metadata and notes instead.',
-            'neutral'
-          );
         }
       }
 
@@ -193,6 +215,7 @@ export function ItemDetailPanel() {
         textContent: item.contentText,
         availableCategories: categories.map((c) => c.name),
         inlineAttachment,
+        attachmentRef,
       });
 
       await updateItem(item.id, { aiSuggestion: suggestion });

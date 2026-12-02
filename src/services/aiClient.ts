@@ -1,3 +1,4 @@
+import { upload } from '@vercel/blob/client';
 import type { AiAnalysisSuggestion } from '../types/orbit';
 
 export interface UrlMetadataResult {
@@ -14,15 +15,88 @@ export interface SemanticSearchMatch {
   reason: string;
 }
 
-export async function checkAiAvailability(): Promise<boolean> {
+export interface AiCapabilities {
+  available: boolean;
+  blobUploadAvailable: boolean;
+  maxDirectUploadBytes: number;
+  maxInlineBytes: number;
+}
+
+const DEFAULT_CAPABILITIES: AiCapabilities = {
+  available: false,
+  blobUploadAvailable: false,
+  maxDirectUploadBytes: 10 * 1024 * 1024,
+  maxInlineBytes: 2 * 1024 * 1024,
+};
+
+export async function fetchAiCapabilities(): Promise<AiCapabilities> {
   try {
     const res = await fetch('/api/ai/status');
-    if (!res.ok) return false;
+    if (!res.ok) return DEFAULT_CAPABILITIES;
     const data = await res.json();
-    return Boolean(data.available);
+    return {
+      available: Boolean(data.available),
+      blobUploadAvailable: Boolean(data.blobUploadAvailable),
+      maxDirectUploadBytes:
+        typeof data.maxDirectUploadBytes === 'number'
+          ? data.maxDirectUploadBytes
+          : DEFAULT_CAPABILITIES.maxDirectUploadBytes,
+      maxInlineBytes:
+        typeof data.maxInlineBytes === 'number'
+          ? data.maxInlineBytes
+          : DEFAULT_CAPABILITIES.maxInlineBytes,
+    };
   } catch {
-    return false;
+    return DEFAULT_CAPABILITIES;
   }
+}
+
+export async function checkAiAvailability(): Promise<boolean> {
+  const caps = await fetchAiCapabilities();
+  return caps.available;
+}
+
+function buildTempAttachmentPathname(
+  fileName: string | undefined,
+  mimeType: string
+): string {
+  const mimeExtMap: Record<string, string> = {
+    'image/png': 'png',
+    'image/jpeg': 'jpg',
+    'image/webp': 'webp',
+    'image/gif': 'gif',
+    'application/pdf': 'pdf',
+  };
+  const ext = mimeExtMap[mimeType] || 'bin';
+  const rawBase = (fileName || 'attachment').replace(/\.[^.]+$/, '');
+  const safeBase =
+    rawBase
+      .replace(/[^a-zA-Z0-9._-]/g, '_')
+      .replace(/^_+|_+$/g, '')
+      .slice(0, 60) || 'attachment';
+  const nonce =
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID().slice(0, 8)
+      : Math.random().toString(36).slice(2, 10);
+  return `orbit-ai-temp/${Date.now()}-${nonce}-${safeBase}.${ext}`;
+}
+
+export async function uploadPrivateAttachmentForAnalysis(
+  blob: Blob,
+  mimeType: string,
+  fileName?: string
+): Promise<{ pathname: string }> {
+  const pathname = buildTempAttachmentPathname(fileName, mimeType);
+  const uploaded = await upload(pathname, blob, {
+    access: 'private',
+    handleUploadUrl: '/api/attachments/upload',
+    contentType: mimeType,
+    clientPayload: JSON.stringify({
+      mimeType,
+      fileSize: blob.size,
+    }),
+  });
+  return { pathname: uploaded.pathname };
 }
 
 export async function fetchUrlMetadata(url: string): Promise<UrlMetadataResult> {
@@ -56,6 +130,7 @@ export async function analyzeItemWithAi(payload: {
   textContent?: string;
   availableCategories: string[];
   inlineAttachment?: { mimeType: string; dataBase64: string };
+  attachmentRef?: { pathname: string };
 }): Promise<AiAnalysisSuggestion> {
   const res = await fetch('/api/ai/analyze-item', {
     method: 'POST',

@@ -8,7 +8,8 @@ import React, {
 } from 'react';
 import { DEFAULT_SETTINGS } from '../db/indexedDb';
 import { orbitStorage } from '../db/storageAdapter';
-import { checkAiAvailability, fetchUrlMetadata } from '../services/aiClient';
+import { fetchAiCapabilities, fetchUrlMetadata } from '../services/aiClient';
+import type { AiCapabilities } from '../services/aiClient';
 import type {
   ActivityEventType,
   NavigationSection,
@@ -83,6 +84,7 @@ interface OrbitContextValue {
   loading: boolean;
   error: string | null;
   aiAvailable: boolean;
+  aiCapabilities: AiCapabilities;
   activeSection: NavigationSection;
   setActiveSection: (section: NavigationSection) => void;
   selectedProjectId: string | null;
@@ -178,7 +180,13 @@ function applyThemeToDom(theme: ThemeMode) {
 export function OrbitProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [aiAvailable, setAiAvailable] = useState(false);
+  const [aiCapabilities, setAiCapabilities] = useState<AiCapabilities>({
+    available: false,
+    blobUploadAvailable: false,
+    maxDirectUploadBytes: 10 * 1024 * 1024,
+    maxInlineBytes: 2 * 1024 * 1024,
+  });
+  const aiAvailable = aiCapabilities.available;
 
   const [activeSection, setActiveSection] = useState<NavigationSection>('overview');
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
@@ -243,9 +251,9 @@ export function OrbitProvider({ children }: { children: React.ReactNode }) {
     let mounted = true;
     async function init() {
       try {
-        const [snapshot, aiOk] = await Promise.all([
+        const [snapshot, aiCaps] = await Promise.all([
           orbitStorage.loadWorkspace(),
-          checkAiAvailability(),
+          fetchAiCapabilities(),
         ]);
         if (!mounted) return;
         setItems(snapshot.items);
@@ -255,7 +263,7 @@ export function OrbitProvider({ children }: { children: React.ReactNode }) {
         setCollections(snapshot.collections);
         setActivity(snapshot.activity);
         setSettings(snapshot.settings);
-        setAiAvailable(aiOk);
+        setAiCapabilities(aiCaps);
         applyThemeToDom(snapshot.settings.theme);
       } catch (err) {
         if (!mounted) return;
@@ -930,6 +938,7 @@ export function OrbitProvider({ children }: { children: React.ReactNode }) {
       loading,
       error,
       aiAvailable,
+      aiCapabilities,
       activeSection,
       setActiveSection,
       selectedProjectId,
@@ -985,6 +994,7 @@ export function OrbitProvider({ children }: { children: React.ReactNode }) {
       loading,
       error,
       aiAvailable,
+      aiCapabilities,
       activeSection,
       selectedProjectId,
       selectedItemId,
