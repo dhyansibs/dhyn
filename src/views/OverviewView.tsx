@@ -107,7 +107,7 @@ export function OverviewView() {
           <button
             type="button"
             onClick={() => setQuickCaptureMode('upload')}
-            className="flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-medium text-white hover:bg-[var(--accent-hover)] transition-colors whitespace-nowrap"
+            className="flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-medium text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] transition-colors whitespace-nowrap"
           >
             <FileUp className="h-3.5 w-3.5" />
             <span>Import Files</span>

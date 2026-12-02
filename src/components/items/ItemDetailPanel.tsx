@@ -416,7 +416,7 @@ export function ItemDetailPanel() {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-medium text-white hover:bg-[var(--accent-hover)] shrink-0 whitespace-nowrap"
+                  className="flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-medium text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] shrink-0 whitespace-nowrap"
                 >
                   <span>Open Link</span>
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -509,7 +509,7 @@ export function ItemDetailPanel() {
                 <button
                   type="button"
                   onClick={handleSaveEdits}
-                  className="flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white hover:bg-[var(--accent-hover)] transition-colors"
+                  className="flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-medium text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] transition-colors"
                 >
                   <Check className="h-3.5 w-3.5" />
                   <span>Save Changes</span>

@@ -148,7 +148,7 @@ export function TasksView() {
 
           <button
             type="submit"
-            className="flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white hover:bg-[var(--accent-hover)] whitespace-nowrap"
+            className="flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-medium text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] whitespace-nowrap"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add Task</span>
@@ -526,7 +526,7 @@ export function TasksView() {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white hover:bg-[var(--accent-hover)]"
+                  className="rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-medium text-[var(--accent-fg)] hover:bg-[var(--accent-hover)]"
                 >
                   Save Task
                 </button>

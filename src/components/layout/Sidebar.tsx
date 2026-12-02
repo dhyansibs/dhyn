@@ -119,7 +119,7 @@ export function Sidebar() {
               setMobileMenuOpen(false);
               setQuickCaptureMode('note');
             }}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-medium text-white hover:bg-[var(--accent-hover)] transition-colors whitespace-nowrap"
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-medium text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] transition-colors whitespace-nowrap"
           >
             <Plus className="h-3.5 w-3.5 shrink-0" />
             <span>Quick Capture</span>
@@ -245,7 +245,7 @@ export function Sidebar() {
           <button
             type="button"
             onClick={() => setQuickCaptureMode('note')}
-            className="flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-medium text-white whitespace-nowrap"
+            className="flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-medium text-[var(--accent-fg)] whitespace-nowrap"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Capture</span>

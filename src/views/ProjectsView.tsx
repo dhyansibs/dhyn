@@ -22,12 +22,12 @@ import { summarizeProjectWithAi } from '../services/aiClient';
 import { formatFullDate, parseTagInput } from '../utils/format';
 
 const PROJECT_COLORS = [
-  '#1A8A7E',
-  '#2E7D9B',
-  '#C78A3B',
-  '#528C66',
-  '#C46C7E',
-  '#718088',
+  '#8E98A8',
+  '#6B8DB5',
+  '#B89768',
+  '#64748B',
+  '#9CA7B8',
+  '#525B6B',
 ];
 
 export function ProjectsView() {
@@ -265,7 +265,7 @@ export function ProjectsView() {
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white hover:bg-[var(--accent-hover)]"
+              className="rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-medium text-[var(--accent-fg)] hover:bg-[var(--accent-hover)]"
             >
               {editingProjectId ? 'Save Project' : 'Create Project'}
             </button>
@@ -501,7 +501,7 @@ export function ProjectsView() {
               />
               <button
                 type="submit"
-                className="rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-medium text-white hover:bg-[var(--accent-hover)]"
+                className="rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-medium text-[var(--accent-fg)] hover:bg-[var(--accent-hover)]"
               >
                 Add
               </button>
@@ -590,7 +590,7 @@ export function ProjectsView() {
         <button
           type="button"
           onClick={openCreateModal}
-          className="flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-medium text-white hover:bg-[var(--accent-hover)] whitespace-nowrap self-start sm:self-auto"
+          className="flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-medium text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] whitespace-nowrap self-start sm:self-auto"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>New Project</span>
@@ -609,7 +609,7 @@ export function ProjectsView() {
           <button
             type="button"
             onClick={openCreateModal}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white hover:bg-[var(--accent-hover)]"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-medium text-[var(--accent-fg)] hover:bg-[var(--accent-hover)]"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Create First Project</span>

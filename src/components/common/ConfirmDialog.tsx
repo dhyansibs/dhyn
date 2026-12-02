@@ -123,10 +123,10 @@ export function ConfirmDialog({
             type="button"
             disabled={!wordSatisfied || busy}
             onClick={handleConfirm}
-            className={`rounded-lg px-4 py-2 text-xs font-medium text-white transition-colors whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed ${
+            className={`rounded-lg px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed ${
               destructive
-                ? 'bg-red-600 hover:bg-red-700'
-                : 'bg-[var(--accent)] hover:bg-[var(--accent-hover)]'
+                ? 'bg-red-600 text-white hover:bg-red-700'
+                : 'bg-[var(--accent)] text-[var(--accent-fg)] hover:bg-[var(--accent-hover)]'
             }`}
           >
             {busy ? 'Working...' : confirmLabel}

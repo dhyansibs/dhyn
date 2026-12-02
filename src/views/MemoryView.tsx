@@ -133,7 +133,7 @@ export function MemoryView() {
           <button
             type="button"
             onClick={() => setQuickCaptureMode('note')}
-            className="mt-4 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white hover:bg-[var(--accent-hover)]"
+            className="mt-4 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-medium text-[var(--accent-fg)] hover:bg-[var(--accent-hover)]"
           >
             Save First Item
           </button>

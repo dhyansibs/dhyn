@@ -18,12 +18,12 @@ import {
 import type { OrbitItemType } from '../types/orbit';
 
 const CATEGORY_COLORS = [
-  '#1A8A7E',
-  '#2E7D9B',
-  '#C78A3B',
-  '#528C66',
-  '#C46C7E',
-  '#718088',
+  '#8E98A8',
+  '#6B8DB5',
+  '#B89768',
+  '#64748B',
+  '#9CA7B8',
+  '#525B6B',
 ];
 
 export function LibraryView() {
@@ -234,7 +234,7 @@ export function LibraryView() {
         <button
           type="button"
           onClick={() => setQuickCaptureMode('note')}
-          className="flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-medium text-white hover:bg-[var(--accent-hover)] whitespace-nowrap self-start sm:self-auto"
+          className="flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-medium text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] whitespace-nowrap self-start sm:self-auto"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>Add to Library</span>
@@ -429,7 +429,7 @@ export function LibraryView() {
                 />
                 <button
                   type="submit"
-                  className="rounded-md bg-[var(--accent)] px-2.5 py-1 text-xs font-medium text-white"
+                  className="rounded-md bg-[var(--accent)] px-2.5 py-1 text-xs font-medium text-[var(--accent-fg)]"
                 >
                   Add
                 </button>
@@ -511,7 +511,7 @@ export function LibraryView() {
                 />
                 <button
                   type="submit"
-                  className="rounded-md bg-[var(--accent)] px-2.5 py-1 text-xs font-medium text-white"
+                  className="rounded-md bg-[var(--accent)] px-2.5 py-1 text-xs font-medium text-[var(--accent-fg)]"
                 >
                   Add
                 </button>

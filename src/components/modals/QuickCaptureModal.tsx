@@ -443,7 +443,7 @@ export function QuickCaptureModal() {
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white hover:bg-[var(--accent-hover)] transition-colors whitespace-nowrap disabled:opacity-50"
+              className="rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-medium text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] transition-colors whitespace-nowrap disabled:opacity-50"
             >
               {submitting
                 ? 'Saving...'
